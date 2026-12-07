@@ -1,33 +1,37 @@
+#!/usr/bin/env python3
+"""Best AI Video Formula for Animation — THE LAST FRAME FIRST.
+
+The formula: write the ending shot before anything else, then plan
+every earlier shot as a setup that pays off in that final frame.
+"""
+
 import os
 
-FORMULA = (
-    "THE MILO FORMULA - Character: Milo, a retired moon-lighthouse keeper: "
-    "brass diving helmet, patched teal coat, one red scarf. "
-    "1) MASTER PROMPT: 'Milo the moon-lighthouse keeper, [ACTION], brass helmet, "
-    "teal coat, red scarf, soft moonlight, painterly 2D, 24fps' - same block every "
-    "scene, only [ACTION] changes. "
-    "2) WORKFLOW: storyboard 6 beats, keyframes first, interpolate 2 seconds per "
-    "beat, upscale once at the end. "
-    "3) TOOLS: image model for keys, video model for motion, one DAW for the score. "
-    "4) SETTINGS: seed 42, 16:9, cool-blue grade with one warm lamp glow. "
-    "5) CHARACTER LOCK: pin Milo's reference sheet in every prompt; negative prompt "
-    "'no extra limbs, no face change'. "
-    "6) SOUND LOCK: one 90bpm bed, one narrator voice, one reused foley list. "
-    "7) QUALITY LOCK: check each scene against the sheet - if the scarf is not red, "
-    "regenerate. Consistency is a checklist, not luck."
+ENTRY = (
+    "THE LAST FRAME FIRST \u2014 write the ending shot before anything else. "
+    "One sentence: what is the final image, and what does it make you feel? "
+    "Every earlier shot is a setup that pays off in that frame. "
+    "1) Pick three objects in the final image and give each one an origin shot. "
+    "2) Move the camera only toward the payoff \u2014 never sideways for decoration. "
+    "3) In each shot, one thing moves, and it points at the next shot. "
+    "4) Cut on motion, land the sound on the cut, never after it. "
+    "5) If a shot does not set up the ending, delete it. "
+    "Animation planned backwards never wanders: every second earns the last "
+    "frame, and the last frame earns the rewatch."
 )
 
 
 def main():
-    text = FORMULA.strip()
-    assert 1 <= len(text) <= 1000, "formula must be 1-1000 chars"
+    assert 1 <= len(ENTRY) <= 1000, "entry must be 1-1000 chars"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    path = os.path.join(out_dir, "entry.txt")
     os.makedirs(out_dir, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text)
-    print("wrote", len(text), "chars to", path)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
     main()
+
+# Deterministic output: the same entry text is written on every run.
